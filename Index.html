@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Garde Remorqueur</title>
+    <style>
+        body { font-family: sans-serif; display: flex; justify-content: center; align-items: center; height: 100vh; margin: 0; background: #121212; color: white; }
+        .card { text-align: center; padding: 2rem; border-radius: 20px; background: #1e1e1e; box-shadow: 0 10px 30px rgba(0,0,0,0.5); width: 80%; max-width: 400px; }
+        h1 { font-size: 1.2rem; color: #888; text-transform: uppercase; margin-bottom: 0.5rem; }
+        .name { font-size: 2.5rem; font-weight: bold; color: #00ff88; margin: 10px 0; }
+        .date { color: #aaa; }
+    </style>
+</head>
+<body>
+
+<div class="card">
+    <h1>Remorqueur de garde</h1>
+    <div id="remorqueur" class="name">Chargement...</div>
+    <div id="today" class="date"></div>
+</div>
+
+<script>
+    // --- CONFIGURATION À MODIFIER ---
+    const debutCycle = new Date('2026-01-03'); // Une date où le premier remorqueur de la liste a commencé
+    const remorqueurs = ["SOS Remorquage", "TFG"]; // Tes remorqueurs
+    const joursParGarde = 7; // Durée de la garde
+    // --------------------------------
+
+    function updateGarde() {
+        const maintenant = new Date();
+        const diffTemps = maintenant - debutCycle;
+        const diffJours = Math.floor(diffTemps / (1000 * 60 * 60 * 24));
+        
+        // Calcul de l'index dans la liste
+        const indexGarde = Math.floor(diffJours / joursParGarde) % remorqueurs.length;
+        
+        document.getElementById('remorqueur').innerText = remorqueurs[indexGarde];
+        document.getElementById('today').innerText = maintenant.toLocaleDateString('fr-FR', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' });
+    }
+
+    updateGarde();
+</script>
+</body>
+</html>
